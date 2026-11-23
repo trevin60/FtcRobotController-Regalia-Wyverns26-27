@@ -42,6 +42,8 @@ public class AutoBlue extends LinearOpMode {
                     telemetry.addData("AprilTag distance", "%.1f in", distanceInches);
                     telemetry.addData("Shooter power", "%.2f", shooterPower);
                     telemetry.update();
+                    tools.transfer.setPower(0.5);
+                    sleep(50);
                     tools.shooter.setPower(shooterPower);
                     sleep(1000);
                     tools.shooter.setPower(0.0);
@@ -55,9 +57,10 @@ public class AutoBlue extends LinearOpMode {
                 robotClass.encoderDrive(this, 0.5, 24, 24, 24, 24);
             }
         } finally {
+            tools.transfer.setPower(0);
             robotClass.stopMotors();
-            tools.shooter.setPower(0.0);
-            tools.intake.setPower(0.0);
+            tools.shooter.setPower(0);
+            tools.intake.setPower(0);
             limelight.stop();
         }
     }

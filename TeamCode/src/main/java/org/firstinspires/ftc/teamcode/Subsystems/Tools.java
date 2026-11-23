@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Tools {
-    public DcMotorEx shooter, intake, flywheel;
+    public DcMotorEx shooter, intake, flywheel, transfer;
 
     // STARTING-POINT VALUES ONLY. Calibrate these on the actual robot before competition.
     // Distance is measured from the Limelight camera to an AprilTag, in inches.
@@ -12,6 +12,7 @@ public class Tools {
     private static final double[] SHOOTER_POWER = {0.35, 0.50, 0.65, 0.80, 1.00};
 
     public Tools(HardwareMap hardwareMap) {
+        transfer = hardwareMap.get(DcMotorEx.class,"transfer");
         shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
@@ -20,7 +21,7 @@ public class Tools {
      //Converts a valid camera-to-AprilTag distance into shooter motor power using linear
      //interpolation between the tuning points above. Values beyond the table are clamped.
      //Returns NaN for an invalid distance so callers can avoid firing on stale/missing data.
-    public double getShooterPowerForDistance(double distanceInches) {//RPM !!!!!!!!!!!!!!!!!
+    public double getShooterPowerForDistance(double distanceInches) {//RPM !!!!!!!!!!!!!
         if (!Double.isFinite(distanceInches) || distanceInches <= 0.0) {
             return Double.NaN;
         }
