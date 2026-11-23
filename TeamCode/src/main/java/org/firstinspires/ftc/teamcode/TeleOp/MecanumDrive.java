@@ -39,7 +39,7 @@ public class MecanumDrive extends LinearOpMode {
             robot.driveFieldCentric(strafe, drive, turn);
 
             // GAMEPAD 2 (OPERATOR): Subsystems & Tools Control
-            // Intake Control: Right trigger = Intake, Left trigger = Outtake(it was this now it's not HEHEHEHEHEHEHEHEHEHE)
+            // Intake Control: Right trigger = Intake, Left trigger = Outtake(it was this now it's not HEHEHEHEHEHEHEHEHEHE, oh yeah blammed the mistypes on Travis >:O)
             if (gamepad2.y) {
                 tools.intake.setPower(gamepad2.right_trigger);
             } else if (gamepad2.left_trigger > 0.1) {
