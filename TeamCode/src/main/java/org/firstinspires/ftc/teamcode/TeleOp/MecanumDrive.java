@@ -59,7 +59,7 @@ public class MecanumDrive extends LinearOpMode {
             if (gamepad2.a) {
                 tools.flywheel.setPower(1.0);
             } else {
-                tools.flywheel.setPower(0);
+                tools.flywheel.setPower(0.8);
             }
 
             // Display Telemetry
