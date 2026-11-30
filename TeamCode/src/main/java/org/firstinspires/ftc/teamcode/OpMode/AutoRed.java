@@ -34,18 +34,26 @@ public class AutoRed extends LinearOpMode {
                 // Turn right: left wheels forward, right wheels backward.
                 robotClass.encoderDrive(this, 0.5, 8, -8, 8, -8);
 
-                // Use a fresh valid AprilTag range to choose shooter power.
+                // Use Limelight AprilTag distance to spin flywheel at calculated RPM velocity
                 double distanceInches = limelight.getDistanceInches();
-                double shooterPower = tools.getShooterPowerForDistance(distanceInches);
-                if (Double.isFinite(distanceInches) && Double.isFinite(shooterPower)) {
+                double targetRpm = tools.getFlywheelRpmForDistance(distanceInches);
+
+                if (Double.isFinite(distanceInches) && Double.isFinite(targetRpm)) {
                     telemetry.addData("AprilTag distance", "%.1f in", distanceInches);
-                    telemetry.addData("Shooter power", "%.2f", shooterPower);
+                    telemetry.addData("Target Flywheel RPM", "%.0f", targetRpm);
                     telemetry.update();
+
+                    // Spin up flywheel using closed-loop velocity control
+                    tools.flywheelPewByDistance(distanceInches);
+                    sleep(1000); // Allow flywheel to reach target RPM speed
+
+                    // Feed element with transfer motor
                     tools.transfer.setPower(0.5);
-                    sleep(50);
-                    tools.shooter.setPower(shooterPower);
-                    sleep(1000);
-                    tools.shooter.setPower(0.0);
+                    sleep(1000); // Firing duration
+
+                    // Stop flywheel mechanism
+                    tools.transfer.setPower(0.0);
+                    tools.stopFlywheel();
                 } else {
                     telemetry.addLine("No valid AprilTag distance; skipping the shot.");
                     telemetry.update();
@@ -58,7 +66,7 @@ public class AutoRed extends LinearOpMode {
         } finally {
             tools.transfer.setPower(0);
             robotClass.stopMotors();
-            tools.shooter.setPower(0);
+            tools.stopFlywheel();
             tools.intake.setPower(0);
             limelight.stop();
         }

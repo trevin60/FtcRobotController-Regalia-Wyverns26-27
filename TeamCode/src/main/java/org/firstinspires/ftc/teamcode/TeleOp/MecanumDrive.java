@@ -8,15 +8,13 @@ import org.firstinspires.ftc.teamcode.Subsystems.Tools;
 
 @TeleOp(name = "MecanumDrive", group = "TeleOp")
 public class MecanumDrive extends LinearOpMode {
-    private RobotClass robot;
-    private Tools tools;
 
     @Override
     public void runOpMode() throws InterruptedException {
         // Driver 1 (Gamepad 1): Drivetrain
         // Driver 2 (Gamepad 2): Subsystems / Tools
-        robot = new RobotClass(hardwareMap);
-        tools = new Tools(hardwareMap);
+        RobotClass robot = new RobotClass(hardwareMap);
+        Tools tools = new Tools(hardwareMap);
 
         telemetry.addData("Status", "Initialized. Gamepad1 = Chassis | Gamepad2 = Tools");
         telemetry.update();
@@ -39,7 +37,7 @@ public class MecanumDrive extends LinearOpMode {
             robot.driveFieldCentric(strafe, drive, turn);
 
             // GAMEPAD 2 (OPERATOR): Subsystems & Tools Control
-            // Intake Control: Right trigger = Intake, Left trigger = Outtake(it was this now it's not HEHEHEHEHEHEHEHEHEHE, oh yeah blammed the mistypes on Travis >:O)
+            // Intake Control: Right trigger = Intake, Left trigger = Outtake(it was this, now it's not HEHEHEHEHEHEHEHEHEHE)
             if (gamepad2.y) {
                 tools.intake.setPower(gamepad2.right_trigger);
             } else if (gamepad2.left_trigger > 0.1) {
@@ -48,12 +46,6 @@ public class MecanumDrive extends LinearOpMode {
                 tools.intake.setPower(0);
             }
 
-            // Shooter Control: Right Bumper
-            if (gamepad2.x) {
-                tools.shooter.setPower(0.85);
-            } else {
-                tools.shooter.setPower(0);
-            }
 
             // Flywheel Control: Left Bumper
             if (gamepad2.a) {
@@ -105,11 +97,11 @@ public class MecanumDrive extends LinearOpMode {
 //                    tools.intake.setPower(0);
 //            }
 //
-//                    // Shooter Control: Right Bumper
+//                    // flywheel Control: Right Bumper
 //                    if (gamepad2.right_bumper) {
-//        tools.shooter.setPower(0.85);
+//        tools.flywheel.setPower(0.85);
 //            } else {
-//                    tools.shooter.setPower(0);
+//                    tools.flywheel.setPower(0);
 //            }
 //
 //                    // Flywheel Control: Left Bumper
