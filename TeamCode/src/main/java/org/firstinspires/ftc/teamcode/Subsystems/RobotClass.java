@@ -129,6 +129,7 @@ public class RobotClass {
 
     // Stops power to all drivetrain motors
     public void stopMotors() {
+
         frontLeft.setPower(0.0);
         frontRight.setPower(0.0);
         backLeft.setPower(0.0);

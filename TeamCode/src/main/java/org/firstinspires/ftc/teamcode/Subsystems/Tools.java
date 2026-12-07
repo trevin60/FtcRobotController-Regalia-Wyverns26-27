@@ -19,18 +19,18 @@ public class Tools {
         flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
     }
 
-
-     //Converts RPM to FTC DcMotorEx Velocity (encoder ticks per second).
-
-     //Formula: Ticks/Sec = (RPM * CPR) / 60
-
+    /**
+     * Converts RPM to FTC DcMotorEx Velocity (encoder ticks per second).
+     *
+     * Formula: Ticks/Sec = (RPM * CPR) / 60
+     */
     public double rpmToTicksPerSecond(double rpm) {
         return (rpm * FLYWHEEL_CPR) / 60.0;
     }
 
-
-     //Converts camera-to-AprilTag distance (inches) into target flywheel RPM using linear interpolation.
-
+    /**
+     * Converts camera-to-AprilTag distance (inches) into target flywheel RPM using linear interpolation.
+     */
     public double getFlywheelRpmForDistance(double distanceInches) {
         if (!Double.isFinite(distanceInches) || distanceInches <= 0.0) {
             return Double.NaN;
@@ -56,8 +56,10 @@ public class Tools {
 
         return Double.NaN;
     }
-     //Sets the flywheel motor velocity in ticks/sec for a given distance in inches.
 
+    /**
+     * Sets the flywheel motor velocity in ticks/sec for a given distance in inches.
+     */
     public void flywheelPewByDistance(double distanceInches) {
         double targetRpm = getFlywheelRpmForDistance(distanceInches);
         if (Double.isFinite(targetRpm)) {
@@ -66,8 +68,10 @@ public class Tools {
             flywheel.setVelocity(0);
         }
     }
-     //Stops the flywheel motor.
 
+    /**
+     * Stops the flywheel motor.
+     */
     public void stopFlywheel() {
         flywheel.setVelocity(0);
     }

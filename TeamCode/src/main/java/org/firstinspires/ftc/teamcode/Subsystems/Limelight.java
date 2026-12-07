@@ -5,6 +5,7 @@ import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
@@ -85,6 +86,48 @@ public class Limelight {
     public double getTy() {
         LLResult result = getLatestResult();
         return (result != null && result.isValid()) ? result.getTy() : 0.0;
+    }
+
+
+     //Outputs Limelight vision data to the Driver Station telemetry screen.
+     //@param telemetry The active Telemetry object from the OpMode
+    public void updateTelemetry(Telemetry telemetry) {
+        LLResult result = getLatestResult();
+
+        if (result != null && result.isValid() && !result.getFiducialResults().isEmpty()) {
+            telemetry.addData("Limelight Target", "DETECTED");
+            telemetry.addData("Limelight Pipeline", result.getPipelineIndex());
+            telemetry.addData("Target tx (deg)", "%.2f", result.getTx());
+            telemetry.addData("Target ty (deg)", "%.2f", result.getTy());
+            telemetry.addData("Target Area (%)", "%.2f", result.getTa());
+
+            // Distance
+            double distanceInches = getDistanceInches();
+            if (Double.isFinite(distanceInches)) {
+                telemetry.addData("Tag Distance (in)", "%.1f", distanceInches);
+            } else {
+                telemetry.addData("Tag Distance", "N/A");
+            }
+
+            // AprilTag IDs seen
+            List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
+            StringBuilder ids = new StringBuilder();
+            for (LLResultTypes.FiducialResult fiducial : fiducials) {
+                if (fiducial != null) {
+                    ids.append("#").append(fiducial.getFiducialId()).append(" ");
+                }
+            }
+            telemetry.addData("AprilTags Seen", ids.toString().trim());
+
+            // 3D Botpose on field
+            Pose3D botPose = result.getBotpose();
+            if (botPose != null) {
+                Position pos = botPose.getPosition().toUnit(DistanceUnit.INCH);
+                telemetry.addData("Field Position (X,Y in)", "X: %.1f, Y: %.1f", pos.x, pos.y);
+            }
+        } else {
+            telemetry.addData("Limelight Target", "NO TARGET DETECTED");
+        }
     }
 
     // Stops the Limelight pipeline when the OpMode ends
