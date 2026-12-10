@@ -6,9 +6,11 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
 import org.firstinspires.ftc.teamcode.Subsystems.RobotClass;
 import org.firstinspires.ftc.teamcode.Subsystems.Tools;
-
-@TeleOp(name = "MecanumDrive", group = "TeleOp")
+import org.firstinspires.ftc.teamcode.Subsystems.alliances;
 public class MecanumDrive extends LinearOpMode {
+
+    public MecanumDrive(alliances alliances) {
+    }
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -44,41 +46,33 @@ public class MecanumDrive extends LinearOpMode {
                 // =========================================================
                 // GAMEPAD 2 (OPERATOR): Subsystems & Tools Control
                 // =========================================================
-                // Intake Control: Right trigger or Y = Intake in, Left trigger = Outtake
-                if (gamepad2.right_trigger > 0.1) {
-                    tools.intake.setPower(gamepad2.right_trigger);
-                } else if (gamepad2.left_trigger > 0.1) {
-                    tools.intake.setPower(-gamepad2.left_trigger);
-                } else if (gamepad2.y) {
-                    tools.intake.setPower(1.0);
-                } else {
-                    tools.intake.setPower(0.0);
-                }
 
-                // Flywheel Control: Button A = Auto Distance Velocity, Right Bumper = 0.8 Power
+                // Intake B=Intake X=Outtake
+                if (gamepad2.b)
+                    tools.intake.setPower(-1.0);
+                else if (gamepad2.x)
+                    tools.intake.setPower(1.0);
+                else
+                    tools.intake.setPower(0);
+
+                // Flywheel Control: Button A = Auto Distance Velocity
                 if (gamepad2.a) {
                     double distanceInches = limelight.getDistanceInches();
                     tools.flywheelPewByDistance(distanceInches);
-                } else if (gamepad2.right_bumper) {
-                    tools.flywheel.setPower(0.8);
-                } else {
-                    tools.flywheel.setPower(0.0);
-                }
-
-                // Transfer Motor Control: Left Bumper
-                if (gamepad2.left_bumper) {
-                    tools.transfer.setPower(0.8);
-                } else {
-                    tools.transfer.setPower(0.0);
-                }
-
-                // Display Telemetry
-                telemetry.addData("Heading (deg)", "%.1f", robot.getHeading());
-                limelight.updateTelemetry(telemetry);
-                telemetry.update();
+                } else
+                    tools.flywheel.setPower(0.5);
             }
-        } finally {
+            // Constant Transfer
+            if (gamepad2.right_trigger > 0.25) {
+                tools.transfer.setPower(0.8);
+            }
+            // Display Telemetry
+            telemetry.addData("Heading (deg)", "%.1f", robot.getHeading());
+            limelight.updateTelemetry(telemetry);
+            telemetry.update();
             limelight.stop();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 }
