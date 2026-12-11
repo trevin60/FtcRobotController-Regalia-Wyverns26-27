@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Tools {
-    public DcMotorEx intake, flywheel, transfer;
+    public DcMotorEx intake, flywheel, flywheel2, transfer;
 
     // Motor encoder counts per revolution (Adjust for your flywheel motor, e.g., 28.0 for REV HD Hex / bare 6000 RPM motor)
     public static final double FLYWHEEL_CPR = 28.0;
@@ -17,20 +17,19 @@ public class Tools {
         transfer = hardwareMap.get(DcMotorEx.class, "transfer");
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
+        flywheel2 = hardwareMap.get(DcMotorEx.class, "flywheel");
+
     }
 
-    /**
-     * Converts RPM to FTC DcMotorEx Velocity (encoder ticks per second).
-     *
-     * Formula: Ticks/Sec = (RPM * CPR) / 60
-     */
+     //Converts RPM to FTC DcMotorEx Velocity (encoder ticks per second).
+     //Formula: Ticks/Sec = (RPM * CPR) / 60
     public double rpmToTicksPerSecond(double rpm) {
         return (rpm * FLYWHEEL_CPR) / 60.0;
     }
 
-    /**
-     * Converts camera-to-AprilTag distance (inches) into target flywheel RPM using linear interpolation.
-     */
+
+     //Converts camera-to-AprilTag distance (inches) into target flywheel RPM using linear interpolation.
+
     public double getFlywheelRpmForDistance(double distanceInches) {
         if (!Double.isFinite(distanceInches) || distanceInches <= 0.0) {
             return Double.NaN;
@@ -57,22 +56,20 @@ public class Tools {
         return Double.NaN;
     }
 
-    /**
-     * Sets the flywheel motor velocity in ticks/sec for a given distance in inches.
-     */
+     //Sets the flywheel motor velocity in ticks/sec for a given distance in inches.
     public void flywheelPewByDistance(double distanceInches) {
         double targetRpm = getFlywheelRpmForDistance(distanceInches);
         if (Double.isFinite(targetRpm)) {
             flywheel.setVelocity(rpmToTicksPerSecond(targetRpm));
+            flywheel2.setVelocity(rpmToTicksPerSecond(targetRpm));
         } else {
             flywheel.setVelocity(0);
+            flywheel2.setVelocity(0);
         }
     }
-
-    /**
-     * Stops the flywheel motor.
-     */
+     //Stops the flywheel motor.
     public void stopFlywheel() {
         flywheel.setVelocity(0);
+        flywheel2.setVelocity(0);
     }
 }

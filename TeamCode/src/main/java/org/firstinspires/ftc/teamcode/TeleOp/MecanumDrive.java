@@ -49,30 +49,32 @@ public class MecanumDrive extends LinearOpMode {
 
                 // Intake B=Intake X=Outtake
                 if (gamepad2.b)
-                    tools.intake.setPower(-1.0);
-                else if (gamepad2.x)
                     tools.intake.setPower(1.0);
-                else
+                else if (gamepad2.x)
+                    tools.intake.setPower(-1.0);
+                else {
                     tools.intake.setPower(0);
 
-                // Flywheel Control: Button A = Auto Distance Velocity
-                if (gamepad2.a) {
-                    double distanceInches = limelight.getDistanceInches();
-                    tools.flywheelPewByDistance(distanceInches);
-                } else
-                    tools.flywheel.setPower(0.5);
+                    // Flywheel Control: Button A = Auto Distance Velocity
+                    if (gamepad2.a) {
+                        double distanceInches = limelight.getDistanceInches();
+                        tools.flywheelPewByDistance(distanceInches);
+                    } else
+                        tools.flywheel.setPower(0.5);
+                    tools.flywheel2.setPower(-0.5);
+                }
+                // Right Trigger=Transfer
+                if (gamepad2.right_trigger > 0.25) {
+                    tools.transfer.setPower(0.8);
+                }
+                // Display Telemetry
+                telemetry.addData("Heading (deg)", "%.1f", robot.getHeading());
+                limelight.updateTelemetry(telemetry);
+                telemetry.update();
+                limelight.stop();
             }
-            // Constant Transfer
-            if (gamepad2.right_trigger > 0.25) {
-                tools.transfer.setPower(0.8);
-            }
-            // Display Telemetry
-            telemetry.addData("Heading (deg)", "%.1f", robot.getHeading());
-            limelight.updateTelemetry(telemetry);
-            telemetry.update();
-            limelight.stop();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        } finally {
+
         }
     }
 }
