@@ -61,7 +61,7 @@ public class MecanumDrive extends LinearOpMode {
                         tools.flywheelPewByDistance(distanceInches);
                     } else
                         tools.flywheel.setPower(0.5);
-                    tools.flywheel2.setPower(-0.5);
+                    tools.flywheel2.setPower(-0.4);
                 }
                 // Right Trigger=Transfer
                 if (gamepad2.right_trigger > 0.25) {
