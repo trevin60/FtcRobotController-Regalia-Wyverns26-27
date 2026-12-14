@@ -105,20 +105,25 @@ public class RobotClass {
 
      // Drives the robot in field-centric mecanum mode using the IMU angle.
 
-    public void driveFieldCentric(double strafe, double drive, double turn) {
-        double robotHeading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
-
-        // Rotate inputs counter to the robot heading
-        double driveRotated = strafe * Math.sin(-robotHeading) + drive * Math.cos(-robotHeading);
-        double strafeRotated = strafe * Math.cos(-robotHeading) - drive * Math.sin(-robotHeading);
-
-        double maxPower = Math.abs(driveRotated) + Math.abs(strafeRotated) + Math.abs(turn);
-        double denominator = Math.max(maxPower, 1.0);
-
-        frontLeft.setPower((driveRotated + strafeRotated + turn) / denominator);
-        frontRight.setPower((driveRotated - strafeRotated - turn) / denominator);
-        backLeft.setPower((driveRotated - strafeRotated + turn) / denominator);
-        backRight.setPower((driveRotated + strafeRotated - turn) / denominator);
+    public void driveFieldCentric(double strafe, double drive, double turn, double heading) {
+        double denominator = Math.max(Math.abs(drive) + Math.abs(strafe) + Math.abs(turn), 1);
+        double rotX = strafe * Math.cos(-heading) - drive * Math.sin(-heading);
+        double rotY = strafe * Math.sin(-heading) + drive * Math.cos(-heading);
+        double frontLeftPower = (rotY + rotX + turn) / denominator;
+        double backLeftPower = (rotY - rotX + turn) / denominator;
+        double frontRightPower = (rotY - rotX - turn) / denominator;
+        double backRightPower = (rotY + rotX - turn) / denominator;
+    }
+    public void driveNotFieldCentric(double strafe, double drive, double turn){
+        //drive is y
+        //turn is right x
+        strafe *= 1.1;
+        //strafe is y x YOOO
+        double denominator = Math.max(Math.abs(drive) + Math.abs(strafe) + Math.abs(turn), 1);
+        frontLeft.setPower((drive + strafe + turn)/ denominator);
+        backLeft.setPower((drive - strafe + turn)/denominator);
+        frontRight.setPower((drive - strafe - turn)/denominator);
+        backRight.setPower((drive + strafe - turn)/denominator);
     }
 
      // Resets IMU heading to 0 degrees.
@@ -137,6 +142,6 @@ public class RobotClass {
     }
 
     public double getHeading() {
-        return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+        return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
     }
 }

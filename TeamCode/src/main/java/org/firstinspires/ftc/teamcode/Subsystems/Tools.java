@@ -16,8 +16,8 @@ public class Tools {
     public Tools(HardwareMap hardwareMap) {
         transfer = hardwareMap.get(DcMotorEx.class, "transfer");
         intake = hardwareMap.get(DcMotorEx.class, "intake");
-        flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
-        flywheel2 = hardwareMap.get(DcMotorEx.class, "flywheel");
+        flywheel = hardwareMap.get(DcMotorEx.class, "flywheelOne");
+        flywheel2 = hardwareMap.get(DcMotorEx.class, "flywheelTwo");
 
     }
 
