@@ -33,7 +33,7 @@ public class MecanumDrive extends LinearOpMode {
 
             double strafe = -gamepad1.left_stick_x;
             double drive = gamepad1.left_stick_y; // Invert Y stick so forward is positive
-            double turn = -gamepad1.right_stick_x;//reversee the motors later instead
+            double turn = -gamepad1.right_stick_x;//reverse the motors later instead
             double robotHeading = robot.imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
             robot.driveNotFieldCentric(strafe, drive, turn);
 
@@ -56,7 +56,7 @@ public class MecanumDrive extends LinearOpMode {
                 tools.flywheel.setPower(.60);
                 tools.flywheel2.setPower(.60);
             } else {
-                tools.flywheel.setPower(0);
+                tools.flywheel.setPower(0); 
                 tools.flywheel2.setPower(0);
             }
             // Right Trigger=Transfer
