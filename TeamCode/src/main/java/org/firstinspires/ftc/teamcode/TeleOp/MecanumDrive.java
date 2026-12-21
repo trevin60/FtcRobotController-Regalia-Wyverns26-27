@@ -42,32 +42,33 @@ public class MecanumDrive extends LinearOpMode {
 
             if (gamepad2.b) {
                 tools.intake.setPower(-1.0);
-            } else{
-                tools.intake.setPower(0);
-            }
-
-            if (gamepad2.x) {
-                tools.intake.setPower(1.0);
-            } else{
-                tools.intake.setPower(0);
-            }
-
-            if (gamepad2.a) {
-            //double distanceInches = limelight.getDistanceInches();
-            //tools.flywheelPewByDistance(distanceInches);
-            tools.flywheel.setPower(.50);
-            tools.flywheel2.setPower(-.50);
-            } else {
-                tools.flywheel.setPower(0);
-                tools.flywheel2.setPower(0);
-            }
-            // Flywheel Control: Button A = Auto Distance Velocity
-                // Right Trigger=Transfer
-                if (gamepad2.left_trigger > 0) {
-                    tools.transfer.setPower(-0.8);
+                if (gamepad2.x) {
+                    tools.intake.setPower(1.0);
                 } else {
-                    tools.transfer.setPower(0);
+                    tools.intake.setPower(0);
+                }
+
+                if (gamepad2.x) {
+                    tools.intake.setPower(1.0);
+
+                    if (gamepad2.a) {
+                        //double distanceInches = limelight.getDistanceInches();
+                        //tools.flywheelPewByDistance(distanceInches);
+                        tools.flywheel.setPower(.50);
+                        tools.flywheel2.setPower(-.50);
+                    } else {
+                        tools.flywheel.setPower(0);
+                        tools.flywheel2.setPower(0);
+                    }
+                    // Flywheel Control: Button A = Auto Distance Velocity
+                    // Right Trigger=Transfer
+                    if (gamepad2.left_trigger > 0) {
+                        tools.transfer.setPower(-0.8);
+                    } else {
+                        tools.transfer.setPower(0);
+                    }
                 }
             }
         }
     }
+}
