@@ -40,7 +40,7 @@ public class MecanumDrive extends LinearOpMode {
             // GAMEPAD 2 (TOOL): Subsystem Control
 
             // Intake B=Intake X=Outtake
-            }
+
             if (gamepad2.x) {
                 tools.intake.setPower(-1.0);
             } else {
@@ -56,13 +56,14 @@ public class MecanumDrive extends LinearOpMode {
             } else {
                 tools.flywheel.setPower(0);
                 if (gamepad2.b) {
-                tools.flywheel2.setPower(0);
-            }
-            // Right Trigger=Transfer
-            if (gamepad2.left_trigger > 0) {
-                tools.transfer.setPower(-0.8);
-            } else {
-                tools.transfer.setPower(0);
+                    tools.flywheel2.setPower(0);
+                }
+                // Right Trigger=Transfer
+                if (gamepad2.left_trigger > 0) {
+                    tools.transfer.setPower(-0.8);
+                } else {
+                    tools.transfer.setPower(0);
+                }
             }
         }
     }
