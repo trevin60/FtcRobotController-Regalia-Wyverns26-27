@@ -52,12 +52,13 @@ public class MecanumDrive extends LinearOpMode {
                 tools.intake.setPower(0);
             }
 
+            //double distanceInches = limelight.getDistanceInches();
+            //tools.flywheelPewByDistance(distanceInches);
+            tools.flywheel.setPower(.50);
+            tools.flywheel2.setPower(-.50);
+
             // Flywheel Control: Button A = Auto Distance Velocity
             if (gamepad2.a) {
-                //double distanceInches = limelight.getDistanceInches();
-                //tools.flywheelPewByDistance(distanceInches);
-                tools.flywheel.setPower(.50);
-                tools.flywheel2.setPower(-.50);
             } else {
                 tools.flywheel.setPower(0);
                 tools.flywheel2.setPower(0);
