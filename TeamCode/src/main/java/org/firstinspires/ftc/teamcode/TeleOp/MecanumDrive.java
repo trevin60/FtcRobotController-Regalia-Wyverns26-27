@@ -40,13 +40,13 @@ public class MecanumDrive extends LinearOpMode {
 
             // Intake B=Intake X=Outtake
 
-            if (gamepad2.x) {
+            if (gamepad2.b) {
                 tools.intake.setPower(-1.0);
             } else{
                 tools.intake.setPower(0);
             }
 
-            if (gamepad2.b) {
+            if (gamepad2.x) {
                 tools.intake.setPower(1.0);
             } else{
                 tools.intake.setPower(0);
