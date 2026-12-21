@@ -17,7 +17,7 @@ public class RobotClass {
 
     // Encoder calculation constants
     public static final double COUNTS_PER_MOTOR_REV = 28.0;
-    public static final double DRIVE_GEAR_REDUCTION = 1.0;
+    public static final double DRIVE_GEAR_REDUCTION = 20.0;
     public static final double WHEEL_DIAMETER_INCHES = 4.0;
     public static final double COUNTS_PER_INCH = (COUNTS_PER_MOTOR_REV * DRIVE_GEAR_REDUCTION)
             / (WHEEL_DIAMETER_INCHES * Math.PI);

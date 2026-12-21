@@ -53,8 +53,8 @@ public class MecanumDrive extends LinearOpMode {
             if (gamepad2.a) {
                 //double distanceInches = limelight.getDistanceInches();
                 //tools.flywheelPewByDistance(distanceInches);
-                tools.flywheel.setPower(.60);
-                tools.flywheel2.setPower(.60);
+                tools.flywheel.setPower(.30);
+                tools.flywheel2.setPower(-.30);
             } else {
                 tools.flywheel.setPower(0); 
                 tools.flywheel2.setPower(0);
