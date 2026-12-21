@@ -40,7 +40,6 @@ public class MecanumDrive extends LinearOpMode {
             // GAMEPAD 2 (TOOL): Subsystem Control
 
             // Intake B=Intake X=Outtake
-                tools.intake.setPower(1.0);
             }
             if (gamepad2.x) {
                 tools.intake.setPower(-1.0);
