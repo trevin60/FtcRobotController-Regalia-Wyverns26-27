@@ -3,13 +3,12 @@ package org.firstinspires.ftc.teamcode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-//import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Subsystems.RobotClass;
 import org.firstinspires.ftc.teamcode.Subsystems.Tools;
-import org.firstinspires.ftc.teamcode.Subsystems.alliances;
 
 @TeleOp(name = "MecanumDrive", group = "TeleOp")
+@SuppressWarnings("unused")
 public class MecanumDrive extends LinearOpMode {
 
 
@@ -43,7 +42,13 @@ public class MecanumDrive extends LinearOpMode {
 
             if (gamepad2.x) {
                 tools.intake.setPower(-1.0);
-            } else {
+            } else{
+                tools.intake.setPower(0);
+            }
+
+            if (gamepad2.b) {
+                tools.intake.setPower(1.0);
+            } else{
                 tools.intake.setPower(0);
             }
 
@@ -55,8 +60,7 @@ public class MecanumDrive extends LinearOpMode {
                 tools.flywheel2.setPower(-.50);
             } else {
                 tools.flywheel.setPower(0);
-                if (gamepad2.b) {
-                    tools.flywheel2.setPower(0);
+                tools.flywheel2.setPower(0);
                 }
                 // Right Trigger=Transfer
                 if (gamepad2.left_trigger > 0) {
@@ -67,4 +71,3 @@ public class MecanumDrive extends LinearOpMode {
             }
         }
     }
-}
