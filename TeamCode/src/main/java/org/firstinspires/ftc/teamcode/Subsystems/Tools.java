@@ -1,15 +1,17 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Tools {
     public DcMotorEx intake, flywheel, flywheel2, transfer;
 
-    // Motor encoder counts per revolution (Adjust for your flywheel motor, e.g., 28.0 for REV HD Hex / bare 6000 RPM motor)
+    // The REV HD Hex encoder is on the motor shaft; the 20:1 gearbox is downstream.
     public static final double FLYWHEEL_CPR = 28.0;
+    private static final double MAX_FLYWHEEL_MOTOR_RPM = 6000.0;
 
-    // Calibration table: Distance from AprilTag (inches) -> Target RPM
+    // Calibration table: AprilTag distance (inches) -> motor-shaft RPM.
     private static final double[] FLYWHEEL_DISTANCE_INCHES = {12.0, 24.0, 36.0, 48.0, 60.0, 72.0};
     private static final double[] FLYWHEEL_TARGET_RPM = {1500.0, 2200.0, 2800.0, 3400.0, 4000.0, 4500.0};
 
@@ -18,13 +20,16 @@ public class Tools {
         intake = hardwareMap.get(DcMotorEx.class, "intake");
         flywheel = hardwareMap.get(DcMotorEx.class, "flywheelOne");
         flywheel2 = hardwareMap.get(DcMotorEx.class, "flywheelTwo");
+        flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        flywheel2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
     }
 
      //Converts RPM to FTC DcMotorEx Velocity (encoder ticks per second).
      //Formula: Ticks/Sec = (RPM * CPR) / 60
     public double rpmToTicksPerSecond(double rpm) {
-        return (rpm * FLYWHEEL_CPR) / 60.0;
+        double boundedRpm = Math.max(-MAX_FLYWHEEL_MOTOR_RPM, Math.min(rpm, MAX_FLYWHEEL_MOTOR_RPM));
+        return (boundedRpm * FLYWHEEL_CPR) / 60.0;
     }
 
 
@@ -60,8 +65,9 @@ public class Tools {
     public void flywheelPewByDistance(double distanceInches) {
         double targetRpm = getFlywheelRpmForDistance(distanceInches);
         if (Double.isFinite(targetRpm)) {
-            flywheel.setVelocity(rpmToTicksPerSecond(targetRpm));
-            flywheel2.setVelocity(rpmToTicksPerSecond(targetRpm));
+            double ticksPerSecond = rpmToTicksPerSecond(targetRpm);
+            flywheel.setVelocity(ticksPerSecond);
+            flywheel2.setVelocity(-ticksPerSecond);
         } else {
             flywheel.setVelocity(0);
             flywheel2.setVelocity(0);
